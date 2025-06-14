@@ -2,7 +2,6 @@
 - [Naming Convention](#naming-convention)
 - [Commands](#commands)
 - [Parameters](#parameters)
-- [SQL Server Instance](#sql-server-instance)
 - [Variables](#variables)
 - [Documentation](#documentation)
 - [Examples](#examples)
@@ -15,6 +14,10 @@
 This document outlines the standards and practices for contributing to the FabricTools PowerShell module. It is intended to ensure consistency, maintainability, and quality across the codebase.
 
 TOTALLY stolen from [dbatools](https://dbatools.io)
+
+There are MANY things that are not currently consistent across the module at the current time This document contains the standards for the expected state and shall be used as the guidance for future development and contributions.
+
+In general, if not specified here the standards will follow the Powershell Community Standards as outlined in the [PowerShell and Best Practice Style Guide](https://github.com/PoshCode/PowerShellPracticeAndStyle/tree/master/StyleGuide) as the guideline for the code. If not specified there then the [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) shall be taken as the standard.
 
 # Do Nots
 
@@ -86,6 +89,7 @@ The examples provide a way for users to see how the command can be used for vari
 - Piping input from other commands (e.g. `Get-FabricNoun ... | Set-FabricNoun ...`)
 - Passing in multiple values to a given parameter (where supported)
 - Outputting only certain properties, or otherwise manipulating output for a certain purpose
+- All strings should be enclosed in single quotes unless there is a need for variable expansion or special characters, in which case string formatting should be used.
 
 ### Format
 
