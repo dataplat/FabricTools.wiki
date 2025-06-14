@@ -1,0 +1,131 @@
+- [Do Nots](#do-nots)
+- [Naming Convention](#naming-convention)
+- [Commands](#commands)
+- [Parameters](#parameters)
+- [SQL Server Instance](#sql-server-instance)
+- [Variables](#variables)
+- [Documentation](#documentation)
+- [Examples](#examples)
+- [Format](#format)
+- [Templates](#templates)
+- [Tests](#tests)
+- [Testing/QA](#testingqa)
+
+# Standards for FabricTools
+This document outlines the standards and practices for contributing to the FabricTools PowerShell module. It is intended to ensure consistency, maintainability, and quality across the codebase.
+
+TOTALLY stolen from [dbatools](https://dbatools.io)
+
+# Do Nots
+
+1. Depend or incorporate commands from external modules unless you have explicit permissions/approval (via an issue) from the module owner.
+1. Use the built-in write output commands (e.g. `Write-Output`, `Write-Host`, `Write-Verbose`). Use the PSFramework module for logging and outputting messages and for configuration. (NOTE: This is a work in progress, and we are still working on the PSFramework integration.)
+1. Use any backticks for line continuation.
+
+# Naming Convention
+
+## Commands
+
+All of our public commands have the `Fabric` prefix on the noun and are singular in name.
+
+We only utilize the approved verbs in PowerShell.
+
+## Parameters
+
+Parameters, referring to inputs for the commands, are to use camel caps where each word is capitalized (e.g. `SqlInstance`).
+
+Unless circumstances dictate otherwise any command should support multiple objects being passed as input and support piping.(NOTE: This is a work in progress, and we are still working on the piping support.)
+
+When a command requires a Workspace, the parameter should be named `Workspace` and should accept multiple workspaces.
+
+When a command requires a resource name, the parameter should be named `Name` and should accept multiple names. The parameter should also support piping from other commands that return that resource type eg `Set-FabricLakehouse` should accept piping from `Get-FabricLakehouse`.
+
+When a command requires an ID, the parameter should be named `Id` and should accept multiple IDs. The parameter should also support piping from other commands that return that resource type (e.g. `Get-FabricLakehouse`). (NOTE: This is a work in progress, and we are still working on the naming as well as the piping support.)
+
+The exception to these rules are when there are greater than one resource type. In this scenario, the parameter `Name` shall be used for the resource first in the function name and all other parameters shall be named `ResourceTypeName` (e.g. `LakehouseName`, `WarehouseName`, `DataPipelineName`, etc.). The same rules apply for the parameter Id. (NOTE: This is a work in progress, and we are still working on the naming as well as the piping support.)
+
+
+## Variables
+
+When referencing the parameters/inputs within code they should use the camel caps (e.g. `$Lakehouses`) but other processing variables should utilize camel casing such as `$lakehouseName`.
+
+# Documentation
+
+This refers to the comment-based help (CBH) that is required for each command. All public commands in the module are required to have CBH (we test for this in PR processing). The documentation should be complete and at a minimum include the following sections for CBH (some will repeat):
+
+```powershell
+    <#
+    .SYNOPSIS
+
+    .DESCRIPTION
+
+    .PARAMETER
+        This will be one for each parameter input the command utilizes
+
+    .NOTES
+        Tags: AvailabilityGroup, HA, AG
+        Author: First LastName (@twitterHandle), YourWebSite.net
+
+        Website: https://fabrictools.io
+        Copyright: (c) 2018 by fabrictools, licensed under MIT
+        License: MIT https://opensource.org/licenses/MIT
+
+    .EXAMPLE
+    #>
+```
+
+> The NOTES section will be required to contain the website, copyright and license information as well as the Initial author and changelog.
+
+TODO: Ensure that there can be a LINK section for the help.
+
+## Examples
+
+The examples provide a way for users to see how the command can be used for various scenarios or combinations of parameters/inputs. A good start of examples to provide are given below:
+
+- Splatting
+- Piping input from other commands (e.g. `Get-FabricNoun ... | Set-FabricNoun ...`)
+- Passing in multiple values to a given parameter (where supported)
+- Outputting only certain properties, or otherwise manipulating output for a certain purpose
+
+### Format
+
+The format of the examples should include a view as if you are on an interactive prompt running the command. So a sample where you may have multiple calls:
+
+```powershell
+    <#
+    .EXAMPLE
+        PS C:\> $data = Get-DbaNoun -SqlInstance MyServer ....
+        PS C:\> $data | Set-DbaNoun ...
+    #>
+```
+
+Where you may do a multi-line call on the command line you will include the `>>` just as the PowerShell prompt would:
+
+```powershell
+    <#
+    .EXAMPLE
+        PS C:\> $files = Get-ChildItem C:\temp
+        PS C:\> foreach ($f in $files) {
+        >> Verb-DbaNoun -SqlInstance MyServer -Name $f ....
+        >> }
+    #>
+```
+
+If there are greater than one parameter used in the example, then the parameters shall be presented in a splatting format. This is where the parameters are presented as a hash table and then passed to the command using the `@` symbol.
+
+```powershell
+    <#
+    .EXAMPLE
+        PS C:\> $params = @{
+        >> Workspace = 'WorskspaceName'
+        >> Name = 'MyNoun'
+        >> }
+        PS C:\> Verb-FabricNoun @params
+    #>
+```
+
+# Templates
+
+# Tests
+
+# Testing/QA
