@@ -13,7 +13,7 @@ Program as if there is a solution. Locked out of your SQL Server because of a ba
 
 <h1>Use the PowerShell and Best Practice Stlye Guide</h1>
 
-You can find the PowerShell and Best Practice Style Guide at <a href="https://github.com/PoshCode/PowerShellPracticeAndStyle/tree/master/StyleGuide">PoshCode/PowerShellPracticeAndStyle</a>. This is a great resource for writing PowerShell code that is consistent and easy to read.
+You can find the PowerShell and Best Practice Style Guide at [https://github.com/PoshCode/PowerShellPracticeAndStyle/](https://github.com/PoshCode/PowerShellPracticeAndStyle/). This is a great resource for writing PowerShell code that is consistent and easy to read.
 
 <h1>Use the PowerShell Learn Documentation</h1>
 You can find the PowerShell Learn Documentation at <a href="https://learn.microsoft.com/en-gb/powershell/">PowerShell Learn Documentation</a>.

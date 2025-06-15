@@ -17,7 +17,7 @@ TOTALLY stolen from [dbatools](https://dbatools.io)
 
 There are MANY things that are not currently consistent across the module at the current time This document contains the standards for the expected state and shall be used as the guidance for future development and contributions.
 
-In general, if not specified here the standards will follow the Powershell Community Standards as outlined in the [PowerShell and Best Practice Style Guide](https://github.com/PoshCode/PowerShellPracticeAndStyle/tree/master/StyleGuide) as the guideline for the code. If not specified there then the [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) shall be taken as the standard.
+In general, if not specified here the standards will follow the Powershell Community Standards as outlined in the [PowerShell and Best Practice Style Guide](https://github.com/PoshCode/PowerShellPracticeAndStyle/) as the guideline for the code. If not specified there then the [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) shall be taken as the standard.
 
 # Do Nots
 
