@@ -95,3 +95,4 @@ Once that has been done, we can then test. In the `Get-FabricWorkspaceUser` test
             } | Should -Not -BeNullOrEmpty
         }
 ```
+![image](https://github.com/user-attachments/assets/3b9cf343-12a6-43f5-a686-09ec3a994f9b)
