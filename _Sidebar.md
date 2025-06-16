@@ -4,7 +4,7 @@
 
 ## Coding Standards
 * [[Standards]]
-* [[Style-GUide]]
+* [[Style-Guide]]
 
 ## GitHub and Git
 
