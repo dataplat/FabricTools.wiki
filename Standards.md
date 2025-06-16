@@ -29,6 +29,7 @@ In general, if not specified here the standards will follow the Powershell Commu
 1. Use any backticks for line continuation.
 1. Return an error, a warning or any information message if there is nothing to return. For example - `Get-FabricLakehouse` should not return an error if there are no lakehouses, it should just return nothing. `Get-FabricLakehouse -lakehouseName 'MyLakehouse'` should not return anything if the lakehouse does not exist.
 1. Do not use `return` in the code. The last line of the function will be returned automatically. # We should not be using the return keyword.
+1. Do not use aliases in the code. All function calls should use the full function name. This is to ensure that the code is readable and understandable by all users, and also to avoid any confusion with other aliases that may be defined in the user's environment.
 
 # Naming Convention
 
@@ -141,6 +142,12 @@ The code for the function should be formatted in a way that is easy to read and 
 - Use the `Begin`, `Process`, and `End` blocks to separate the code into logical sections as defined https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.5&viewFallbackFrom=powershell-7.2#input-processing-methods
 
 ## Default View
+
+## Aliases
+Function and Parameter aliases must be kept for at least two major versions to ensure that backward compatibility is maintained. However, new commands should not have aliases created for them.
+
+## OutputType
+There should be an `OutputType` attribute on the function to indicate what type of object is returned by the command. This is important for users to know what to expect when using the command and for PowerShell to provide IntelliSense and other features.
 
 # Templates
 
