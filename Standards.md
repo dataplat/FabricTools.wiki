@@ -30,6 +30,7 @@ In general, if not specified here the standards will follow the Powershell Commu
 1. Return an error, a warning or any information message if there is nothing to return. For example - `Get-FabricLakehouse` should not return an error if there are no lakehouses, it should just return nothing. `Get-FabricLakehouse -lakehouseName 'MyLakehouse'` should not return anything if the lakehouse does not exist.
 1. Do not use `return` in the code. The last line of the function will be returned automatically. # We should not be using the return keyword.
 1. Do not use aliases in the code. All function calls should use the full function name. This is to ensure that the code is readable and understandable by all users, and also to avoid any confusion with other aliases that may be defined in the user's environment.
+1. Do not use `Write-Message`. Use the PSFramework module for logging and outputting messages. (NOTE: This is a work in progress, and we are still working on implementing the PSFramework integration.)
 
 # Naming Convention
 
