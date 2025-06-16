@@ -149,6 +149,15 @@ Function and Parameter aliases must be kept for at least two major versions to e
 ## OutputType
 There should be an `OutputType` attribute on the function to indicate what type of object is returned by the command. This is important for users to know what to expect when using the command and for PowerShell to provide IntelliSense and other features.
 
+## try/catch/finally
+Use `try/catch/finally` blocks to handle errors and exceptions in the code. This is important for ensuring that the code is robust and can handle unexpected situations gracefully.
+Do not use try/catch for code logic or workflow control. Use it only for error handling.
+
+## PSFramework
+
+Note: This is a work in progress, and we are still working on the PSFramework integration.
+Use the PSFramework module for configuration, logging and outputting messages. This is important for ensuring that the code is consistent and can be easily maintained. The PSFramework module provides a consistent way to log messages and output information, and it also provides a way to configure the logging behavior and enables logging to a number of different targets (e.g. file, event log, database, KQL etc.).
+
 # Templates
 
 # Tests
