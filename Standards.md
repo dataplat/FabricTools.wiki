@@ -24,6 +24,7 @@ In general, if not specified here the standards will follow the Powershell Commu
 1. Depend or incorporate commands from external modules unless you have explicit permissions/approval (via an issue) from the module owner.
 1. Use the built-in write output commands (e.g. `Write-Output`, `Write-Host`, `Write-Verbose`). Use the PSFramework module for logging and outputting messages and for configuration. (NOTE: This is a work in progress, and we are still working on the PSFramework integration.)
 1. Use any backticks for line continuation.
+1. Do not use `return` in the code. The last line of the function will be returned automatically. # We should not be using the return keyword.
 
 # Naming Convention
 
