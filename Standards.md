@@ -1,11 +1,14 @@
 - [Do Nots](#do-nots)
 - [Naming Convention](#naming-convention)
-- [Commands](#commands)
-- [Parameters](#parameters)
-- [Variables](#variables)
+    - [Commands](#commands)
+    - [Parameters](#parameters)
+    - [Variables](#variables)
 - [Documentation](#documentation)
-- [Examples](#examples)
-- [Format](#format)
+    - [Examples](#examples)
+        - [Examples Formatting](#examples-formatting)
+- [Function Code](#format)
+    - [Begin/Process/End Blocks](#beginprocessend-blocks)
+    - [Default View](#default-view)
 - [Templates](#templates)
 - [Tests](#tests)
 - [Testing/QA](#testingqa)
@@ -92,7 +95,7 @@ The examples provide a way for users to see how the command can be used for vari
 - Outputting only certain properties, or otherwise manipulating output for a certain purpose
 - All strings should be enclosed in single quotes unless there is a need for variable expansion or special characters, in which case string formatting should be used.
 
-### Format
+### Examples Formatting
 
 The format of the examples should include a view as if you are on an interactive prompt running the command. So a sample where you may have multiple calls:
 
@@ -128,6 +131,15 @@ If there are greater than one parameter used in the example, then the parameters
         PS C:\> Verb-FabricNoun @params
     #>
 ```
+
+# Function Code
+The code for the function should be formatted in a way that is easy to read and understand. The following are some guidelines for formatting the code:
+- Use 4 spaces for indentation (no tabs).
+
+## Begin/Process/End Blocks
+- Use the `Begin`, `Process`, and `End` blocks to separate the code into logical sections as defined https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.5&viewFallbackFrom=powershell-7.2#input-processing-methods
+
+## Default View
 
 # Templates
 
