@@ -46,6 +46,8 @@ Parameters, referring to inputs for the commands, are to use camel caps where ea
 
 Unless circumstances dictate otherwise any command should support multiple objects being passed as input and support piping.(NOTE: This is a work in progress, and we are still working on the piping support.)
 
+Mandatory should only be specified on the parameter if it is being set $true, since $false is the default.
+
 When a command requires a Workspace, the parameter should be named `Workspace` and should accept multiple workspaces.
 
 When a command requires a resource name, the parameter should be named `Name` and should accept multiple names. The parameter should also support piping from other commands that return that resource type eg `Set-FabricLakehouse` should accept piping from `Get-FabricLakehouse`.
