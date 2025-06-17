@@ -16,21 +16,24 @@
 # Standards for FabricTools
 This document outlines the standards and practices for contributing to the FabricTools PowerShell module. It is intended to ensure consistency, maintainability, and quality across the codebase.
 
-TOTALLY stolen from [dbatools](https://dbatools.io)
+There are MANY things that are not currently consistent across the module at the current time. This document contains the standards for the expected state and shall be used as the guidance for future development and contributions.
 
-There are MANY things that are not currently consistent across the module at the current time This document contains the standards for the expected state and shall be used as the guidance for future development and contributions.
+| :heavy_exclamation_mark: **Important**        |
+| :-------------------------------------------- |
+| Having said that, we do not expect you to follow (as of now) any guidance listed below and marked with 🔒 icon.  |
+
 
 In general, if not specified here the standards will follow the Powershell Community Standards as outlined in the [PowerShell and Best Practice Style Guide](https://github.com/PoshCode/PowerShellPracticeAndStyle/) as the guideline for the code. If not specified there then the [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) shall be taken as the standard.
 
 # Do Nots
 
-1. Do not depend or incorporate commands from external modules unless you have explicit permissions/approval (via an issue) from the module owner.
-1. Do not use the built-in write output commands (e.g. `Write-Output`, `Write-Host`, `Write-Verbose`). Use the PSFramework module for logging and outputting messages and for configuration. (NOTE: This is a work in progress, and we are still working on the PSFramework integration.)
+1. Do not depend on or incorporate commands from external modules unless you have explicit permissions/approval (via an issue) from the module owner.
+1. 🔒[#84](https://github.com/dataplat/FabricTools/issues/84) Do not use the built-in write output commands (e.g. `Write-Output`, `Write-Host`, `Write-Verbose`). Use the PSFramework module for logging and outputting messages and for configuration. (NOTE: This is a work in progress, and we are still working on the PSFramework integration.)
 1. Do not use any backticks for line continuation.
 1. Do not return an error, a warning or any information message if there is nothing to return. For example - `Get-FabricLakehouse` should not return an error if there are no lakehouses, it should just return nothing. `Get-FabricLakehouse -lakehouseName 'MyLakehouse'` should not return anything if the lakehouse does not exist.
-1. Do not use `return` in the code. The last line of the function will be returned automatically. # We should not be using the return keyword.
+1. 🔒[#134](https://github.com/dataplat/FabricTools/discussions/134) Do not use `return` in the code. The last line of the function will be returned automatically. # We should not be using the return keyword.
 1. Do not use aliases in the code. All function calls should use the full function name. This is to ensure that the code is readable and understandable by all users, and also to avoid any confusion with other aliases that may be defined in the user's environment.
-1. Do not use `Write-Message`. Use the PSFramework module for logging and outputting messages. (NOTE: This is a work in progress, and we are still working on implementing the PSFramework integration.)
+1. 🔒[#84](https://github.com/dataplat/FabricTools/issues/84) Do not use `Write-Message`. Use the PSFramework module for logging and outputting messages. (NOTE: This is a work in progress, and we are still working on implementing the PSFramework integration.)
 
 # Naming Convention
 
@@ -124,6 +127,7 @@ Where you may do a multi-line call on the command line you will include the `>>`
     #>
 ```
 
+🔒[#87](https://github.com/dataplat/FabricTools/issues/87)
 If there are greater than one parameter used in the example, then the parameters shall be presented in a splatting format. This is where the parameters are presented as a hash table and then passed to the command using the `@` symbol.
 
 ```powershell
@@ -166,3 +170,6 @@ Use the PSFramework module for configuration, logging and outputting messages. T
 # Tests
 
 # Testing/QA
+
+# Credits
+TOTALLY stolen from [dbatools](https://dbatools.io)
