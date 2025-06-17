@@ -127,7 +127,7 @@ Where you may do a multi-line call on the command line you will include the `>>`
     #>
 ```
 
-🔒[#87](https://github.com/dataplat/FabricTools/issues/87)
+🔒[#87](https://github.com/dataplat/FabricTools/issues/87)  
 If there are greater than one parameter used in the example, then the parameters shall be presented in a splatting format. This is where the parameters are presented as a hash table and then passed to the command using the `@` symbol.
 
 ```powershell
