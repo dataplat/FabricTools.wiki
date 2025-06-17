@@ -13,6 +13,8 @@
 - [Tests](#tests)
 - [Testing/QA](#testingqa)
 
+This documentation is based on the solid foundation of the [dbatools](https://dbatools.io) project and is intended to provide a consistent and maintainable approach to developing and contributing to the FabricTools PowerShell module. The standards outlined here are subject to change as the project evolves, and contributions are welcome to help improve and refine these practices.
+
 # Standards for FabricTools
 This document outlines the standards and practices for contributing to the FabricTools PowerShell module. It is intended to ensure consistency, maintainability, and quality across the codebase.
 
@@ -127,7 +129,7 @@ Where you may do a multi-line call on the command line you will include the `>>`
     #>
 ```
 
-🔒[#87](https://github.com/dataplat/FabricTools/issues/87)  
+🔒[#87](https://github.com/dataplat/FabricTools/issues/87)
 If there are greater than one parameter used in the example, then the parameters shall be presented in a splatting format. This is where the parameters are presented as a hash table and then passed to the command using the `@` symbol.
 
 ```powershell
