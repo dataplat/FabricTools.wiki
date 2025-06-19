@@ -73,18 +73,20 @@ This refers to the comment-based help (CBH) that is required for each command. A
 ```powershell
     <#
     .SYNOPSIS
+        Short description of the function.
 
     .DESCRIPTION
+        This section should be more descriptive and longer than above one.
 
     .PARAMETER
         This will be one for each parameter input the command utilizes
 
     .NOTES
-        Tags: AvailabilityGroup, HA, AG
+        Tags: SqlDatabase, deployment
         Author: First LastName (@twitterHandle), YourWebSite.net
 
         Website: https://fabrictools.io
-        Copyright: (c) 2018 by fabrictools, licensed under MIT
+        Copyright: (c) 2025 by FabricTools, licensed under MIT
         License: MIT https://opensource.org/licenses/MIT
 
     .EXAMPLE
@@ -112,8 +114,8 @@ The format of the examples should include a view as if you are on an interactive
 ```powershell
     <#
     .EXAMPLE
-        PS C:\> $data = Get-DbaNoun -SqlInstance MyServer ....
-        PS C:\> $data | Set-DbaNoun ...
+        PS C:\> $data = Get-FabricNoun -WorkspaceId 'guid' ....
+        PS C:\> $data | Set-FabricNoun ...
     #>
 ```
 
@@ -124,24 +126,30 @@ Where you may do a multi-line call on the command line you will include the `>>`
     .EXAMPLE
         PS C:\> $files = Get-ChildItem C:\temp
         PS C:\> foreach ($f in $files) {
-        >> Verb-DbaNoun -SqlInstance MyServer -Name $f ....
+        >> Verb-FabricNoun -WorkspaceId 'guid' -Name $f ....
         >> }
     #>
 ```
 
 🔒[#87](https://github.com/dataplat/FabricTools/issues/87)
-If there are greater than one parameter used in the example, then the parameters shall be presented in a splatting format. This is where the parameters are presented as a hash table and then passed to the command using the `@` symbol.
+If an example uses more than two/three parameters, or if including all parameters in a single line would make the example difficult to read, the parameters should be presented in a splatting format. Splatting involves creating a hash table of parameters and passing it to the command using the `@` symbol. This improves readability and maintainability of the examples.
 
 ```powershell
     <#
     .EXAMPLE
-        PS C:\> $params = @{
-        >> Workspace = 'WorskspaceName'
-        >> Name = 'MyNoun'
-        >> }
-        PS C:\> Verb-FabricNoun @params
+        Verb-FabricNoun -WorkspaceId 'guid' -Name $objectName 
+    
+    .EXAMPLE
+        $params = @{
+          Workspace = 'WorkspaceName'
+          SetId     = 'xxxx-yyyy'
+          Format    = 'json'
+          }
+        Verb-FabricNoun @params
     #>
 ```
+
+If only one or two parameters are used and the example remains clear and concise, parameters may be specified directly in the command line.
 
 # Function Code
 The code for the function should be formatted in a way that is easy to read and understand. The following are some guidelines for formatting the code:
