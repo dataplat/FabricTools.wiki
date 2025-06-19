@@ -172,6 +172,3 @@ Use the PSFramework module for configuration, logging and outputting messages. T
 # Tests
 
 # Testing/QA
-
-# Credits
-TOTALLY stolen from [dbatools](https://dbatools.io)
