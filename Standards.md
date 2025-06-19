@@ -162,8 +162,10 @@ If an example uses more than two/three parameters, or if including all parameter
 If only one or two parameters are used and the example remains clear and concise, parameters may be specified directly in the command line.
 
 # Function Code
-The code for the function should be formatted in a way that is easy to read and understand. The following are some guidelines for formatting the code:
-- Use 4 spaces for indentation (no tabs).
+The code for the function should be formatted in a way that is easy to read and understand.  
+The following are some guidelines for formatting the code:
+1. Use 4 spaces for indentation (no tabs).
+1. Formatting strings: both `"$value"` and `"{0}" -f $value` are allowed to be used. 
 
 ## Begin/Process/End Blocks
 1. Use the `Begin`, `Process`, and `End` blocks to separate the code into logical sections as defined in [Input processing methods](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.5&viewFallbackFrom=powershell-7.2#input-processing-methods).
