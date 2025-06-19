@@ -156,12 +156,46 @@ The code for the function should be formatted in a way that is easy to read and 
 - Use 4 spaces for indentation (no tabs).
 
 ## Begin/Process/End Blocks
-- Use the `Begin`, `Process`, and `End` blocks to separate the code into logical sections as defined https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.5&viewFallbackFrom=powershell-7.2#input-processing-methods
+1. Use the `Begin`, `Process`, and `End` blocks to separate the code into logical sections as defined in [Input processing methods](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_methods?view=powershell-7.5&viewFallbackFrom=powershell-7.2#input-processing-methods).
+1. Each public function should execute `Confirm-TokenState` at the beginning.
+1. Every new public function which accept `-WorkspaceId` parameter, should also handle pipeline for workspaces. 
+
+## Execute API
+Each public function must use `Invoke-FabricRestMethod` to communicate with Fabric or Power BI api endpoint and retrieve outcome to `$response` variable.
+Please bear in mind:
+1. `GET` is optional and defult parameter for `Method`, however we recommend to provide it for readability.
+2. Do not use backticks to create multiline parameters:
+```
+    # DO NOT use backticks (`) moving forward:
+
+    $response = Invoke-FabricRestMethod `
+        -Uri $apiEndpointUrl `
+        -Method Post
+```
+> We will be gradually removing such code when changes to a function logic is needed.
+
+3. For readability and to avoid small mistakes - we ask to use splatting:
+```
+    $apiParams = @{
+        Uri    = $apiEndpointUrl
+        Method = 'Post'
+        Body   = $bodyJson
+    }
+    $response = Invoke-FabricRestMethod @apiParams
+```
 
 ## Default View
 
 ## Aliases
 Function and Parameter aliases must be kept for at least two major versions to ensure that backward compatibility is maintained. However, new commands should not have aliases created for them.
+
+>KN: Can we introduce this since version 1.0, as the module is new has never been production ready?
+
+Input Parameters & aliases naming convention:  
+a. `WorkspaceId` - Alias 'Id' allowed only if there is no other "Id" parameters  
+b. `WorkspaceName` - Alias 'Name' allowed only if there is no other "Name" parameters  
+c. `DisplayName` - Alias 'Name' is allowed for `New` or `Update` functions  
+d. `Description`  
 
 ## OutputType
 There should be an `OutputType` attribute on the function to indicate what type of object is returned by the command. This is important for users to know what to expect when using the command and for PowerShell to provide IntelliSense and other features.
@@ -174,6 +208,8 @@ Do not use try/catch for code logic or workflow control. Use it only for error h
 
 Note: This is a work in progress, and we are still working on the PSFramework integration.
 Use the PSFramework module for configuration, logging and outputting messages. This is important for ensuring that the code is consistent and can be easily maintained. The PSFramework module provides a consistent way to log messages and output information, and it also provides a way to configure the logging behavior and enables logging to a number of different targets (e.g. file, event log, database, KQL etc.).
+
+TODO: Example of usage
 
 # Templates
 
