@@ -8,7 +8,17 @@
         - [Examples Formatting](#examples-formatting)
 - [Function Code](#format)
     - [Begin/Process/End Blocks](#beginprocessend-blocks)
+    - [Execute API](#)
+    - [Validate Response](#)
+        - [Handling statusCode 201 and 202 (LRO)](#)
+        - [Pagination and adding data to response](#)
     - [Default View](#default-view)
+    - [Aliases](#)
+    - [Output](#output)
+    - [OutputType](#)
+    - [try/catch/finally](#)
+    - [PSFramework](#)
+    - [`Remove-` functions](#)
 - [Templates](#templates)
 - [Tests](#tests)
 - [Testing/QA](#testingqa)
@@ -248,20 +258,70 @@ b. `WorkspaceName` - Alias 'Name' allowed only if there is no other "Name" param
 c. `DisplayName` - Alias 'Name' is allowed for `New` or `Update` functions  
 d. `Description`  
 
-## OutputType
+## Output
+Each public function should return the result from API.  
+Ideally, the result should be return like-to-like, with exceptions when:
+1. Result contains "value" element as a wrapper for the major data - `value` should be return.
+1. 🔒 Error details should be return when error returned from API. By default it contains the following columns: x, y, z
+1. 🔒 If the API response includes properties with nested objects or arrays, and the user specifies the `-Explode` switch parameter, the function should flatten (unfold) these nested structures into separate objects or properties for easier consumption.
+
+Example:  
+Suppose the API returns the following response:
+
+```json
+{
+  "value": [
+    {
+      "Id": "1",
+      "Name": "Item1",
+      "Details": {
+        "Type": "A",
+        "Status": "Active"
+      }
+    },
+    {
+      "Id": "2",
+      "Name": "Item2",
+      "Details": {
+        "Type": "B",
+        "Status": "Inactive"
+      }
+    }
+  ]
+}
+```
+With the `-Explode` switch, the function should output:
+
+| Id | Name  | Type | Status  |
+|----|-------|------|---------|
+| 1  | Item1 | A    | Active  |
+| 2  | Item2 | B    | Inactive|
+
+
+### OutputType
 There should be an `OutputType` attribute on the function to indicate what type of object is returned by the command. This is important for users to know what to expect when using the command and for PowerShell to provide IntelliSense and other features.
 
 ## try/catch/finally
 Use `try/catch/finally` blocks to handle errors and exceptions in the code. This is important for ensuring that the code is robust and can handle unexpected situations gracefully.
 Do not use try/catch for code logic or workflow control. Use it only for error handling.
 
-## PSFramework
 
+## PSFramework
 🔒 Note: This is a work in progress, and we are still working on the PSFramework integration.   
 Use the [PSFramework](https://psframework.org/) module for configuration, logging and outputting messages. This is important for ensuring that the code is consistent and can be easily maintained. The **PSFramework** module provides a consistent way to log messages and output information, and it also provides a way to configure the logging behavior and enables logging to a number of different targets (e.g. file, event log, database, KQL etc.).
 
 TODO: Example of usage
 
+## `Remove-` functions
+Any public function that removes resources (i.e., functions with the `Remove-` verb) must implement the following pattern to ensure safe and user-confirmed operations:
+
+```powershell
+[CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
+```
+
+This ensures that the function supports PowerShell's `-WhatIf` and `-Confirm` parameters, allowing users to preview changes and require confirmation before performing high-impact actions. Setting `ConfirmImpact = 'High'` prompts for confirmation by default, which is appropriate for operations that delete or remove resources.
+
+> ℹ️ For example: `Remove-FabricEventstream` function.
 
 
 # Templates
