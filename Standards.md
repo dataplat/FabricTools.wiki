@@ -165,7 +165,7 @@ Each public function must use `Invoke-FabricRestMethod` to communicate with Fabr
 Please bear in mind:
 1. `GET` is optional and defult parameter for `Method`, however we recommend to provide it for readability.
 2. Do not use backticks to create multiline parameters:
-```
+```PowerShell
     # DO NOT use backticks (`) moving forward:
 
     $response = Invoke-FabricRestMethod `
@@ -175,7 +175,7 @@ Please bear in mind:
 > We will be gradually removing such code when changes to a function logic is needed.
 
 3. For readability and to avoid small mistakes - we ask to use splatting:
-```
+```PowerShell
     $apiParams = @{
         Uri    = $apiEndpointUrl
         Method = 'Post'
@@ -183,6 +183,57 @@ Please bear in mind:
     }
     $response = Invoke-FabricRestMethod @apiParams
 ```
+
+## Validate response 
+Function `Invoke-FabricRestMethod` sets additional variables (script scope) when receiving the API response. They are: 
+- $script:statusCode = $statusCode
+- $script:responseHeader = $responseHeader
+
+Try to use them for read-only purposes.   
+Validate block must validate the response. Sometimes only statusCode = 200 is expected, in other cases a function can return more codes. All documened codes should be handle appropriately. 
+
+> 🔒[#132](https://github.com/dataplat/FabricTools/pull/132)  
+> Currently, the private function is being developed to handle all returned codes for you. The function is `Test-FabricApiResponse`, but it's under development and review process to ensure it covers all cases and can be use for all public functions moving forward. Until then, use the following approach to handle the API result.
+
+```PowerShell
+    # Step X: Validate the response code
+    if ($statusCode -ne 200) {
+        Write-Message -Message "Unexpected response code: $statusCode from the API." -Level Error
+        Write-Message -Message "Error: $($response.message)" -Level Error
+        Write-Message -Message "Error Details: $($response.moreDetails)" -Level Error
+        Write-Message "Error Code: $($response.errorCode)" -Level Error
+        return $null
+    }
+```
+
+### Handling statusCode 201 and 202 (LRO)
+
+Take a look at this code to see how currently we handle LRO ([Long-Running Operations](https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation)): `New-FabricLakehouse.ps1`
+
+New functions with LRO on API will implement `NoWait` switch parameter that enables user to avoid waiting for response when not needed.
+
+## Pagination and adding data to response
+When pagination is available for an API function, it is strongly recommended to implement correct handling of the paginated response (i.e., handling $continuationToken) to ensure all data is retrieved:
+
+> ℹ️ There are few blocks of code needed to handle pagination. For an example - please take a look at code from `Get-FabricEventhouse` function.
+
+# 🔒 Handle results and return
+
+TODO. We need an agreement for new functions.  
+Currently it looks like below:
+
+```PowerShell
+    # Step 9: Handle results
+    if ($eventhouse) {
+        Write-Message -Message "Eventhouse found in the Workspace '$WorkspaceId'." -Level Debug
+        return $eventhouse
+    } else {
+        Write-Message -Message "No Eventhouse found matching the provided criteria." -Level Warning
+        return $null
+    }
+```
+> ℹ️ The above example comes from `Get-FabricEventhouse` function.
+
 
 ## Default View
 
@@ -206,10 +257,12 @@ Do not use try/catch for code logic or workflow control. Use it only for error h
 
 ## PSFramework
 
-Note: This is a work in progress, and we are still working on the PSFramework integration.
-Use the PSFramework module for configuration, logging and outputting messages. This is important for ensuring that the code is consistent and can be easily maintained. The PSFramework module provides a consistent way to log messages and output information, and it also provides a way to configure the logging behavior and enables logging to a number of different targets (e.g. file, event log, database, KQL etc.).
+🔒 Note: This is a work in progress, and we are still working on the PSFramework integration.   
+Use the [PSFramework](https://psframework.org/) module for configuration, logging and outputting messages. This is important for ensuring that the code is consistent and can be easily maintained. The **PSFramework** module provides a consistent way to log messages and output information, and it also provides a way to configure the logging behavior and enables logging to a number of different targets (e.g. file, event log, database, KQL etc.).
 
 TODO: Example of usage
+
+
 
 # Templates
 
