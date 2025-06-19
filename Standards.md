@@ -252,7 +252,7 @@ Currently it looks like below:
 ## Aliases
 Function and Parameter aliases must be kept for at least two major versions to ensure that backward compatibility is maintained. However, new commands should not have aliases created for them.
 
->KN: Can we introduce this since version 1.0, as the module is new has never been production ready?
+> 🔒 KN: Can we introduce this since version 1.0, as the module is new and has never been promoted as production-ready?
 
 Input Parameters & aliases naming convention:  
 a. `WorkspaceId` - Alias 'Id' allowed only if there is no other "Id" parameters  
