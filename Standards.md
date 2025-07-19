@@ -2,6 +2,8 @@
 - [Do Nots](#do-nots)
 - [Naming Convention](#naming-convention)
   - [Commands](#commands)
+    - [Verb](#verb)
+    - [Noun](#noun)
   - [Parameters](#parameters)
   - [Variables](#variables)
 - [Documentation](#documentation)
@@ -48,13 +50,30 @@ In general, if not specified here the standards will follow the Powershell Commu
 
 # Naming Convention
 
+Identifier type | Rules for naming | Example
+--|--|--
+Commands (Advanced Functions) | {Approved verb}-{singular nouns} UpperCamelCase | `Get-FabricWorkspace`
+Parameters | UpperCamelCase | `[guid] $WorkspaceId`
+Variables  | lowerCamelCase | `$apiEndpointUrl = 'url'`
+Constants | SCREAMING_SNAKE_CASE | `int MAX_COUNT = 10`
+
 ## Commands
 
-All of our public commands have the `Fabric` prefix on the noun and are singular in name.
+Naming Convention: **UpperCamelCase**
 
-We only utilize the approved verbs in PowerShell.
+### Verb
+
+We only utilize the approved verbs in PowerShell. For a list of approved verbs the cmdlet `Get-Verb` will list them.
+
+### Noun
+
+On the noun side it can be composed of more than one joined word using Pascal Case (aka Upper Camel Case) and only singular nouns.
+The noun part should be singular and descriptive of what the cmdlet operates on. It should be specific enough to understand its purpose but not overly complex.  
+All of our public commands (aka Advanced Functions) have the `Fabric` prefix on the noun and are singular in name.
 
 ## Parameters
+
+Naming Convention: **UpperCamelCase**
 
 Parameters, referring to inputs for the commands, are to use camel caps where each word is capitalized (e.g. `SqlInstance`).
 
@@ -77,6 +96,8 @@ The exception to these rules are when there are greater than one resource type. 
 > ℹ️ This is a work in progress, and we are still working on the piping support.
 
 ## Variables
+
+Naming Convention: **lowerCamelCase**
 
 When referencing the parameters/inputs within code they should use the camel caps (e.g. `$Lakehouses`) but other processing variables should utilize camel casing such as `$lakehouseName`.
 
