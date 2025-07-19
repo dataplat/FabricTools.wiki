@@ -15,9 +15,11 @@ Invoke-Pester -Path tests\Unit\Get-FabricWorkspaceUser.Tests.ps1
 The tests are organized into different files based on the functionality they are testing.
 
 ## Unit Tests
+
 These tests are designed to test individual functions in isolation, ensuring that each function behaves as expected. They do not require any external dependencies or resources.
 
 ### Backward Compatibility Tests
+
 These tests ensure that the functions continue to work as expected with previous versions of the code. They are particularly important when making changes to existing functions to ensure that no breaking changes are introduced.
 
 for example, the `Get-FabricWorkspaceUser` function has the following test:
@@ -95,4 +97,5 @@ Once that has been done, we can then test. In the `Get-FabricWorkspaceUser` test
             } | Should -Not -BeNullOrEmpty
         }
 ```
+
 ![image](https://github.com/user-attachments/assets/3b9cf343-12a6-43f5-a686-09ec3a994f9b)

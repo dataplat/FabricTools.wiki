@@ -1,10 +1,13 @@
 # FabricTools
 
-* Unfold the pages links above to navigate the wiki.
+Unfold the pages links above to navigate the Wiki.
 
 ## Coding Standards
+
 * [[Standards]]
+* [[Templates]]
 * [[Style-Guide]]
+* [[Testing]]
 
 ## GitHub and Git
 

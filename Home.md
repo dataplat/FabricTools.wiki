@@ -2,7 +2,7 @@
 
 Welcome to the Fabric Tools Wiki!
 
-This wiki contains a quick starting point to help you get familiar with the Fabric Tools project. The focus of this documentation is to provide some information around our standards, a companion to our [contributing guide](https://github.com/sqlcollaborative/Fabric Tools/blob/development/contributing.md), along with working with pull request for GitHub.
+This wiki contains a quick starting point to help you get familiar with the Fabric Tools project. The focus of this documentation is to provide some information around our standards, a companion to our [contributing guide](https://github.com/dataplat/FabricTools/blob/main/CONTRIBUTING.md), along with working with pull request for GitHub.
 
 You can browse this content by using the side bar on the left of this page to view additional content within this wiki.
 
@@ -38,9 +38,8 @@ You should also resolve all dependencies before you start developing. This will 
    .\build.ps1 -ResolveDependency -Tasks noop -UsePSResourceGet
    ```
 
-   | :heavy_exclamation_mark: **Important**        |
-   | :-------------------------------------------- |
-   | **YOU MUST DEVELOP IN THE SOURCE DIRECTORY.** |
+> [!IMPORTANT]
+> **YOU MUST DEVELOP IN THE SOURCE DIRECTORY.**
 
    This is important because the build process will create a new folder in the root of the repository called `output` and this is where the module will be built and loaded from.
 
@@ -123,14 +122,13 @@ There are a number of templates available in the `.github` folder of the reposit
 
 ## Style Guide
 
-THe Style Guide is a set of rules and guidelines that we follow to ensure that our code is consistent, readable, and maintainable.It is located in the [wiki](https://github.com/dataplat/FabricTools/wiki)
+THe Style Guide is a set of rules and guidelines that we follow to ensure that our code is consistent, readable, and maintainable.It is located in the [Wiki](https://github.com/dataplat/FabricTools/wiki).
 
 ## Code of Conduct
 
-This project follows a Code of Conduct to ensure a welcoming, respectful, and inclusive environment for all contributors, regardless of background or identity. Contributors are expected to use inclusive language, respect differing viewpoints, and respond to feedback constructively. Unacceptable behaviors, such as harassment, discrimination, or publishing others' private information, will not be tolerated. Project maintainers are responsible for enforcing these standards fairly and may remove or ban individuals who violate them. This Code applies in all project spaces and in any public context where someone represents the project. Reports of misconduct will be handled confidentially and seriously. You can read the full code of conduct [here](https://github.com/dataplat/FabricTools/blob/sampler/CODE_OF_CONDUCT.md).
+This project follows a Code of Conduct to ensure a welcoming, respectful, and inclusive environment for all contributors, regardless of background or identity. Contributors are expected to use inclusive language, respect differing viewpoints, and respond to feedback constructively. Unacceptable behaviors, such as harassment, discrimination, or publishing others' private information, will not be tolerated. Project maintainers are responsible for enforcing these standards fairly and may remove or ban individuals who violate them. This Code applies in all project spaces and in any public context where someone represents the project. Reports of misconduct will be handled confidentially and seriously. You can read the full [Code of Conduct](https://github.com/dataplat/FabricTools/blob/main/CODE_OF_CONDUCT.md).
 
-| :heavy_exclamation_mark: **Important** |
-| :------------------------------------- |
-| **BE EXCELLENT TO EACH OTHER**         |
+> [!IMPORTANT]
+> **BE EXCELLENT TO EACH OTHER**
 
 Do I need to say more? If your behaviour or communication does not fit into this statement, we do not wish for you to help us.
