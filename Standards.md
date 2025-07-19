@@ -17,14 +17,14 @@
     - [New version of code](#new-version-of-code)
   - [Pagination and adding data to response](#pagination-and-adding-data-to-response)
 - [🔒 Handle results and return](#-handle-results-and-return)
-  - [Default View](#default-view)
-  - [Aliases](#aliases)
-  - [Output](#output)
-    - [Example](#example)
-    - [OutputType](#outputtype)
-  - [try/catch/finally](#trycatchfinally)
-  - [PSFramework](#psframework)
-  - [`Remove-` functions](#remove--functions)
+- [Default View](#default-view)
+- [Aliases](#aliases)
+- [Output](#output)
+  - [Example](#example)
+  - [OutputType](#outputtype)
+- [Try / Catch / Finally](#try--catch--finally)
+- [PSFramework](#psframework)
+- [`Remove-` functions](#remove--functions)
 
 This documentation is based on the solid foundation of the [dbatools](https://dbatools.io) project and is intended to provide a consistent and maintainable approach to developing and contributing to the FabricTools PowerShell module. The standards outlined here are subject to change as the project evolves, and contributions are welcome to help improve and refine these practices.
 
@@ -333,9 +333,9 @@ Currently it looks like below:
 
 > ℹ️ The above example comes from `Get-FabricEventhouse` function.
 
-## Default View
+# Default View
 
-## Aliases
+# Aliases
 
 Function and Parameter aliases must be kept for at least two major versions to ensure that backward compatibility is maintained. However, new commands should not have aliases created for them.
 
@@ -347,7 +347,7 @@ b. `WorkspaceName` - Alias 'Name' allowed only if there is no other "Name" param
 c. `DisplayName` - Alias 'Name' is allowed for `New` or `Update` functions  
 d. `Description`  
 
-## Output
+# Output
 
 Each public function should return the result from API.  
 Ideally, the result should be return like-to-like, with exceptions when:
@@ -355,7 +355,7 @@ Ideally, the result should be return like-to-like, with exceptions when:
 1. 🔒 Error details should be return when error returned from API. By default it contains the following columns: x, y, z
 1. 🔒 If the API response includes properties with nested objects or arrays, and the user specifies the `-Explode` switch parameter, the function should flatten (unfold) these nested structures into separate objects or properties for easier consumption.
 
-### Example  
+## Example
 
 Suppose the API returns the following response:
 
@@ -389,23 +389,23 @@ With the `-Explode` switch, the function should output:
 | 1  | Item1 | A    | Active  |
 | 2  | Item2 | B    | Inactive|
 
-### OutputType
+## OutputType
 
 There should be an `OutputType` attribute on the function to indicate what type of object is returned by the command. This is important for users to know what to expect when using the command and for PowerShell to provide IntelliSense and other features.
 
-## try/catch/finally
+# Try / Catch / Finally
 
 Use `try/catch/finally` blocks to handle errors and exceptions in the code. This is important for ensuring that the code is robust and can handle unexpected situations gracefully.
 Do not use try/catch for code logic or workflow control. Use it only for error handling.
 
-## PSFramework
+# PSFramework
 
 🔒 Note: This is a work in progress, and we are still working on the PSFramework integration.  
 Use the [PSFramework](https://psframework.org/) module for configuration, logging and outputting messages. This is important for ensuring that the code is consistent and can be easily maintained. The **PSFramework** module provides a consistent way to log messages and output information, and it also provides a way to configure the logging behavior and enables logging to a number of different targets (e.g. file, event log, database, KQL etc.).
 
 TODO: Example of usage
 
-## `Remove-` functions
+# `Remove-` functions
 
 Always use `CmdletBinding` attribute.
 
@@ -418,4 +418,3 @@ Any public (advanced) function that removes resources (i.e., functions with the 
 This ensures that the function supports PowerShell's `-WhatIf` and `-Confirm` parameters, allowing users to preview changes and require confirmation before performing high-impact actions. Setting `ConfirmImpact = 'High'` prompts for confirmation by default, which is appropriate for operations that delete or remove resources.
 
 > ℹ️ For example: `Remove-FabricEventstream` function.
-
