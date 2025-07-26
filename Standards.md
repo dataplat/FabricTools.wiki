@@ -19,6 +19,8 @@
 - [🔒 Handle results and return](#-handle-results-and-return)
 - [Default View](#default-view)
 - [Aliases](#aliases)
+  - [Input Parameters \& Alias Naming Conventions](#input-parameters--alias-naming-conventions)
+  - [Alias Example](#alias-example)
 - [Output](#output)
   - [Example](#example)
   - [OutputType](#outputtype)
@@ -277,6 +279,7 @@ Do not apply this pattern for new functions.
 ### New version of code
 
 Using `Invoke-FabricRestMethod` with `HandleResponse` supports the following features:
+
 - Call API
 - Handles Status Code from a response (200, 201, 202)
 - Supports LRO ([Long-Running Operations](https://learn.microsoft.com/en-us/rest/api/fabric/articles/long-running-operation)) - code 202
@@ -341,16 +344,55 @@ Function and Parameter aliases must be kept for at least two major versions to e
 
 > 🔒 KN: Can we introduce this since version 1.0, as the module is new and has never been promoted as production-ready?
 
-Input Parameters & aliases naming convention:  
-a. `WorkspaceId` - Alias 'Id' allowed only if there is no other "Id" parameters  
-b. `WorkspaceName` - Alias 'Name' allowed only if there is no other "Name" parameters  
-c. `DisplayName` - Alias 'Name' is allowed for `New` or `Update` functions  
-d. `Description`  
+## Input Parameters & Alias Naming Conventions
+
+a. `WorkspaceId`   - Alias: 'Id' is permitted only if there are no other parameters named 'Id' to prevent ambiguity.  
+b. `WorkspaceName` - Alias: 'Name' is permitted only if there are no other parameters named 'Name'.  
+c. `DisplayName`   - Alias: 'Name' is allowed only in New or Update functions.  
+d. `Description`   - No alias allowed; use full parameter name.  
+
+> [!NOTE]
+Always use the full parameter name as the primary identifier.  
+Aliases should only be introduced when necessary and safe to avoid confusion or coding mistakes.
+
+## Alias Example
+
+This is OK:
+
+```PowerShell
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory = $false)]
+        [ValidateNotNullOrEmpty()]
+        [Alias("Id")]
+        [guid]$WorkspaceId,
+
+        [Parameter(Mandatory = $false)]
+        [ValidateNotNullOrEmpty()]
+        [string]$WorkspaceName
+    )
+```
+
+In this case, the `Id` alias is not allowed:
+
+```PowerShell
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [guid]$WorkspaceId,
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [guid]$LakehouseId
+    )
+```
 
 # Output
 
 Each public function should return the result from API.  
 Ideally, the result should be return like-to-like, with exceptions when:
+
 1. Result contains "value" element as a wrapper for the major data - `value` should be return.
 1. 🔒 Error details should be return when error returned from API. By default it contains the following columns: x, y, z
 1. 🔒 If the API response includes properties with nested objects or arrays, and the user specifies the `-Explode` switch parameter, the function should flatten (unfold) these nested structures into separate objects or properties for easier consumption.
